@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego de Detección de Fraude Financiero – Colombia Tech Week</title>
+    <!--
+      This small game demonstrates basic concepts of financial fraud detection.
+      It uses a synthetic dataset generated at build time (see dataset.json) and
+      asks the player to decide whether each transaction is fraudulent or
+      legitimate. The styling takes inspiration from the vibrant colours of
+      Colombia Tech Week.
+    -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- FontAwesome for optional icons (loaded from CDN) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-i2fLshSC+2zzFhibO5z5Q+U2HvMCxWS8ETbn87HrX1sWJ3SOOZ7bryMJB74cVxv2zcTh/2RY1qtHTcHviOY9Mw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div id="overlay"></div>
+    <main id="container">
+      <!-- Instruction screen shown before the game starts -->
+      <section id="instructions" class="card">
+        <h1>Juego de detección de fraude financiero</h1>
+        <p>
+          En este juego interactivo competirás contra una “IA” que utiliza un
+          conjunto de datos de transacciones (dataset) para decidir si cada
+          operación es fraudulenta o legítima. Tu misión es analizar las
+          características de cada transacción y anticipar si el sistema
+          considerará el caso como fraude.
+        </p>
+        <p>
+          Los sistemas de detección de fraude reales analizan miles de
+          transacciones y buscan <strong>patrones de comportamiento normales e
+          inusuales</strong> para identificar actividades sospechosas【243718008964309†L760-L810】. También emplean
+          controles automatizados que monitorizan el gasto y generan alertas
+          cuando detectan actividades fuera de lo habitual【243718008964309†L807-L817】. La información
+          recopilada puede incluir datos como la dirección IP, la ubicación
+          geográfica, el momento de la transacción y si la tarjeta estuvo
+          físicamente presente【243718008964309†L760-L810】. Además, los algoritmos basados en
+          aprendizaje automático buscan el equilibrio entre generalizar y evitar
+          el sobreajuste para mejorar la detección de fraudes【243718008964309†L299-L317】.
+        </p>
+        <p>
+          Ten en cuenta estos parámetros al jugar: montos inusualmente altos,
+          operaciones en horarios atípicos, transacciones repetidas en poco
+          tiempo, ausencia de la tarjeta física o puntuaciones de riesgo de IP
+          elevadas pueden indicar fraude. ¡Demuestra tus habilidades y
+          obtén la mejor puntuación!
+        </p>
+        <button id="startBtn" class="btn primary">Comenzar</button>
+      </section>
+
+      <!-- Game screen shown during play -->
+      <section id="game" class="card" style="display: none;">
+        <div id="scoreboard">
+          <span id="score">Puntuación: 0</span>
+          <span id="errors">Errores: 0/5</span>
+        </div>
+        <div id="transaction"></div>
+        <div id="choices">
+          <button id="fraudBtn" class="btn danger">
+            <i class="fas fa-exclamation-triangle"></i> Fraude
+          </button>
+          <button id="legitBtn" class="btn success">
+            <i class="fas fa-check-circle"></i> Legítimo
+          </button>
+        </div>
+        <div id="feedback"></div>
+      </section>
+
+      <!-- Game over screen -->
+      <section id="gameover" class="card" style="display: none;">
+        <h2>Fin del juego</h2>
+        <p id="finalScore"></p>
+        <button id="restartBtn" class="btn primary">
+          <i class="fas fa-rotate-right"></i> Jugar de nuevo
+        </button>
+      </section>
+    </main>
+    <!-- Preload the dataset as a global variable; script.js falls back to this
+         when fetch is not permitted (e.g. local file viewing). -->
+    <script src="dataset.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
